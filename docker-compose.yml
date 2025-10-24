@@ -1,0 +1,30 @@
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cnipe_backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb+srv://nidhal:Mb2ZCNSij8YQBg6X@cluster.7ihsgum.mongodb.net/cnipe_db?retryWrites=true&w=majority&appName=Cluster
+      SPRING_DATA_MONGODB_DATABASE: cnipe_db
+    networks:
+      - cnipe_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cnipe_frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - cnipe_net
+
+networks:
+  cnipe_net:
+    driver: bridge
